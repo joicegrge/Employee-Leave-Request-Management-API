@@ -298,7 +298,8 @@ Send the sample POST JSON from Section 6.
 
 - **Expected response:** `201 Created`, with the stored request, generated ID, and `Pending` status.
 
-![Successful POST - Submit a leave request](screenshots/success-post-leave-request.png)
+<img width="1600" height="847" alt="image" src="https://github.com/user-attachments/assets/424af186-542a-4f8c-a043-443d6d3e705e" />
+
 
 #### GET – Retrieve all leave requests
 
@@ -306,7 +307,8 @@ Send `GET http://localhost:8080/leave-requests` after creating one or more reque
 
 - **Expected response:** `200 OK`, with a JSON array of records.
 
-![Successful GET - Retrieve all leave requests](screenshots/success-get-all-leave-requests.png)
+<img width="1600" height="851" alt="image" src="https://github.com/user-attachments/assets/240133ce-1ba6-472c-bb80-8aa1042cd512" />
+
 
 #### GET – Retrieve a specific leave request
 
@@ -314,7 +316,8 @@ Send `GET http://localhost:8080/leave-requests/{id}`, replacing `{id}` with an I
 
 - **Expected response:** `200 OK`, with the matching request.
 
-![Successful GET - Retrieve request by ID](screenshots/success-get-leave-request-by-id.png)
+<img width="1600" height="844" alt="image" src="https://github.com/user-attachments/assets/f666f4bd-725d-4e5f-b6b9-c33ff97c3a45" />
+
 
 #### GET – Filter by Pending status
 
@@ -322,7 +325,8 @@ Send `GET http://localhost:8080/leave-requests/status/Pending`.
 
 - **Expected response:** `200 OK`, with a JSON array containing matching requests or `[]` if none match.
 
-![Successful GET - Filter by Pending status](screenshots/success-get-pending-leave-requests.png)
+<img width="1600" height="852" alt="image" src="https://github.com/user-attachments/assets/02e104a0-a861-4535-80ac-431c74911877" />
+
 
 ### 10.2 Validation Testing
 
@@ -334,7 +338,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** The handler allows only `Annual`, `Sick`, or `Personal` and rejects unsupported values.
 
-![Test A - Invalid Leave Type](screenshots/test-a-invalid-leave-type.png)
+![Test A - Invalid Leave Type](<img width="1600" height="847" alt="image" src="https://github.com/user-attachments/assets/5c2cede6-cd1a-4e86-abec-95e2761f70af" />
+)
 
 #### Test B – Missing Employee Name
 
@@ -342,7 +347,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** The `binding:"required"` tag on `EmployeeName` makes Gin's binding validation reject the request.
 
-![Test B - Missing Employee Name](screenshots/test-b-missing-employee-name.png)
+![Test B - Missing Employee Name](<img width="1600" height="852" alt="image" src="https://github.com/user-attachments/assets/a8787655-287d-4816-bd1c-2e9d9491eae1" />
+)
 
 #### Test C – Invalid Date Format
 
@@ -350,7 +356,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** The handler parses dates with the `2006-01-02` layout, so a different format is rejected.
 
-![Test C - Invalid Date Format](screenshots/test-c-invalid-date-format.png)
+![Test C - Invalid Date Format]<img width="1600" height="855" alt="image" src="https://github.com/user-attachments/assets/7c2a2443-e12c-4c3a-a298-68a8fddf04f1" />
+)
 
 #### Test D – Start Date After End Date
 
@@ -358,7 +365,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** The handler rejects a start date later than the end date.
 
-![Test D - Invalid Date Range](screenshots/test-d-invalid-date-range.png)
+![Test D - Invalid Date Range](<img width="1600" height="854" alt="image" src="https://github.com/user-attachments/assets/41b2b7fb-1d7b-4d17-ae87-18778a0a7bfd" />
+)
 
 #### Test E – Invalid JSON
 
@@ -366,7 +374,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** `ShouldBindJSON()` returns an error when it cannot decode the request body, and the handler sends a JSON error response.
 
-![Test E - Invalid JSON](screenshots/test-e-invalid-json.png)
+![Test E - Invalid JSON](<img width="1600" height="848" alt="image" src="https://github.com/user-attachments/assets/dca450af-1da5-4589-9569-e14bbd3ff167" />
+)
 
 ## 11. Limitations
 
