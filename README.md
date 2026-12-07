@@ -34,7 +34,6 @@ Employee - Leave -Request - Management - API/
 └── main.go     # Data structs, in-memory storage, handlers, routes, and server startup
 ```
 
-There is currently no `screenshots/` directory in the project. The Postman image links below are placeholders for screenshots to add later; no screenshots were found during inspection.
 
 ## 4. Installation and Setup
 
