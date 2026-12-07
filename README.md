@@ -235,7 +235,7 @@ Reason       string `json:"reason" binding:"required"`
 
 Each `json:"..."` tag maps the JSON key to the Go field. Each `binding:"required"` tag tells Gin to reject a request when that field is absent or empty. These checks happen as part of `ShouldBindJSON()`.
 
-### Additional/Custom Validation
+### Additional/Custom 
 
 The handler performs additional checks after binding. These are ordinary Go logic rather than `binding` tags:
 
@@ -272,7 +272,7 @@ if startDate.After(endDate) {
 }
 ```
 
-The request is only assigned an ID and appended to the slice after all these validation steps succeed.
+The request is only assigned an ID and appended to the slice after all these  steps succeed.
 
 ## 9. Error Handling and HTTP Status Codes
 
@@ -338,8 +338,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** The handler allows only `Annual`, `Sick`, or `Personal` and rejects unsupported values.
 
-![Test A - Invalid Leave Type](<img width="1600" height="847" alt="image" src="https://github.com/user-attachments/assets/5c2cede6-cd1a-4e86-abec-95e2761f70af" />
-)
+![Test A - Invalid Leave Type] <img width="1600" height="847" alt="image" src="https://github.com/user-attachments/assets/c5e9f957-a48f-49c7-90f3-e050bd63f376" />
+
 
 #### Test B – Missing Employee Name
 
@@ -347,8 +347,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** The `binding:"required"` tag on `EmployeeName` makes Gin's binding validation reject the request.
 
-![Test B - Missing Employee Name](<img width="1600" height="852" alt="image" src="https://github.com/user-attachments/assets/a8787655-287d-4816-bd1c-2e9d9491eae1" />
-)
+![Test B - Missing Employee Name] <img width="1600" height="852" alt="image" src="https://github.com/user-attachments/assets/e889fb73-daa4-40d1-8ff4-980fdeb6f3cc" />
+
 
 #### Test C – Invalid Date Format
 
@@ -356,8 +356,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** The handler parses dates with the `2006-01-02` layout, so a different format is rejected.
 
-![Test C - Invalid Date Format]<img width="1600" height="855" alt="image" src="https://github.com/user-attachments/assets/7c2a2443-e12c-4c3a-a298-68a8fddf04f1" />
-)
+![Test C - Invalid Date Format]  <img width="1600" height="855" alt="image" src="https://github.com/user-attachments/assets/14daae00-343b-45a2-8d2e-282ba1abd52b" />
+
 
 #### Test D – Start Date After End Date
 
@@ -365,8 +365,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** The handler rejects a start date later than the end date.
 
-![Test D - Invalid Date Range](<img width="1600" height="854" alt="image" src="https://github.com/user-attachments/assets/41b2b7fb-1d7b-4d17-ae87-18778a0a7bfd" />
-)
+![Test D - Invalid Date Range]  <img width="1600" height="854" alt="image" src="https://github.com/user-attachments/assets/baa7d7a6-b4a2-4e61-9ae2-31580dde3a76" />
+
 
 #### Test E – Invalid JSON
 
@@ -374,8 +374,8 @@ The following validation scenarios and expected responses are documented for Pos
 - **Expected response:** `400 Bad Request`.
 - **Reason:** `ShouldBindJSON()` returns an error when it cannot decode the request body, and the handler sends a JSON error response.
 
-![Test E - Invalid JSON](<img width="1600" height="848" alt="image" src="https://github.com/user-attachments/assets/dca450af-1da5-4589-9569-e14bbd3ff167" />
-)
+![Test E - Invalid JSON]  <img width="1600" height="848" alt="image" src="https://github.com/user-attachments/assets/6e865171-5498-40d7-96dc-078df29c1cf1" />
+
 
 ## 11. Limitations
 
